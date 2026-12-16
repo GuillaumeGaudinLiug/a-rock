@@ -35,9 +35,14 @@ func save_game(slot: int) -> void:
 
 
 func load_game(slot: int) -> bool:
-	var path := SAVE_DIR + "slot_%d.save" % slot
+	return load_game_from_path(SAVE_DIR + "slot_%d.save" % slot)
+
+
+# Charge n'importe quel fichier de sauvegarde (slot joueur dans user://,
+# ou sauvegarde de test versionnée dans res://debug/saves/).
+func load_game_from_path(path: String) -> bool:
 	if not FileAccess.file_exists(path):
-		push_warning("Aucune sauvegarde trouvée pour le slot %d." % slot)
+		push_warning("Aucune sauvegarde trouvée : %s" % path)
 		return false
 
 	var file: FileAccess
@@ -47,7 +52,7 @@ func load_game(slot: int) -> bool:
 		file = FileAccess.open(path, FileAccess.READ)
 
 	if file == null:
-		push_warning("Sauvegarde corrompue ou modifiée (slot %d)." % slot)
+		push_warning("Sauvegarde corrompue ou modifiée : %s" % path)
 		return false
 
 	var text := file.get_as_text()
@@ -55,7 +60,7 @@ func load_game(slot: int) -> bool:
 
 	var data: Dictionary = JSON.parse_string(text)
 	if data == null:
-		push_warning("Fichier de sauvegarde corrompu (slot %d)." % slot)
+		push_warning("Fichier de sauvegarde corrompu : %s" % path)
 		return false
 
 	GameData.adversity = data["adversity"]

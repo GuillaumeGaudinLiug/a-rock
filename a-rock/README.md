@@ -57,13 +57,14 @@ TitleScreen ──► CharacterCreation (1 à 3 personnalités, choix de classe 
 | `GameData`        | `GameManagers/GameData.gd`            | État de partie : équipe (`CharacterInstance`), inventaire (`resource_path → quantité`), XP, flags d'histoire et de coffres, cycle. |
 | `Database`        | `database/Database.tscn`              | Catalogues exportés : toutes les classes, armes, objets. |
 | `LvlConfig`       | `database/lvlup/LvlConfig.tscn`       | Équilibrage : coûts XP par niveau, bonus EP/SP par stat investie. |
-| `SaveManager`     | `GameManagers/SaveManager.gd`         | Sauvegarde JSON dans `user://saves/slot_N.save` (chiffrement optionnel). |
+| `SaveManager`     | `GameManagers/SaveManager.gd`         | Sauvegarde JSON dans `user://saves/slot_N.save` (chiffrement optionnel). `load_game_from_path(path)` charge n'importe quel fichier (ex. sauvegardes de test dans `res://debug/saves/`). |
 | `MenuManager`     | `GameManagers/MenuManager.tscn` + `UI/scripts/menu_manager.gd` | HUD (messages en file d'attente, prompt d'interaction) + menu d'exploration. |
 | `SfxManager`      | `GameManagers/SfxManager.gd`          | Pool de 8 `AudioStreamPlayer` (bus SFX). |
 | `MusicManager`    | `GameManagers/MusicManager.gd`        | Musique avec fondu (bus Music). |
 | `TransitionManager` | `GameManagers/TransitionManager.gd` | Changement de scène asynchrone + écran noir + point d'apparition (`pending_spawn_name`). |
 | `CombatManager`   | `GameManagers/Combat_manager.gd`      | Lance un combat (transition, instanciation de `CombatScene` au-dessus de l'exploration), résout victoire/défaite, multiplicateurs XP/loot. |
 | `EffectSignalBus` | `GameManagers/EffectSignalBus.gd`     | Signal global `effect_applied(target, EffectResult)` → popups de dégâts, feedback menu. |
+| `DebugBoot`       | `GameManagers/DebugBoot.gd`           | **Debug uniquement, dernier de la liste.** Argument de lancement `--save=<slot>` ou `--save=<chemin>` : charge une sauvegarde avant la scène lancée (F6), pour tester une scène avec un état de partie donné. Argument réglé dans *Project Settings › Editor › Run › Main Run Args* (Advanced Settings), stocké dans `project.godot` (`[editor] run/main_run_args`). Autoload déclaré par chemin (`res://…`) et non par `uid://`. |
 
 ### Arborescence
 

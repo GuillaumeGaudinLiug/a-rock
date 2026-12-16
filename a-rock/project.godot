@@ -28,11 +28,16 @@ MusicManager="*uid://b6j7grj5qjn0j"
 TransitionManager="*uid://db1x6cgwbv5qw"
 CombatManager="*uid://c6q4dttsckohe"
 EffectSignalBus="*uid://tlqe2w4g3mxm"
+DebugBoot="*res://GameManagers/DebugBoot.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor]
+
+run/main_run_args="--save=0"
 
 [global_group]
 
@@ -89,4 +94,5 @@ interact={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"

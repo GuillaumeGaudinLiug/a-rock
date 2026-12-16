@@ -36,7 +36,7 @@ Ce dépôt sert à **monter en compétence sur Godot**. Le but n'est pas d'avoir
 
 ## 4. Vérification
 
-- Aucun binaire Godot n'est accessible depuis le terminal de l'IA : elle **ne peut pas lancer le jeu**. Chaque modification se termine par une procédure de test manuelle courte (scène à lancer, actions, résultat attendu).
+- Godot est installé dans `C:\Users\guill\Documents\` (`Godot_v4.7.2-stable_win64_console.exe` pour récupérer la sortie console). L'IA peut lancer une scène et en faire une **capture d'écran** (script `SceneTree` passé avec `--script`, hors du projet) pour vérifier un rendu visuel. Cela ne remplace pas le test en jeu : chaque modification se termine quand même par une procédure de test manuelle courte (scène à lancer, actions, résultat attendu).
 - Ne pas affirmer qu'un correctif « fonctionne » sans test de l'utilisateur ; dire « à vérifier en jeu ».
 - Penser aux messages de la console Godot (`push_warning`, erreurs de type) comme principal retour.
 
@@ -46,6 +46,8 @@ Ce dépôt sert à **monter en compétence sur Godot**. Le but n'est pas d'avoir
 - Si on lui demande un message de commit, Claude le propose en texte (en français, court, au style des commits existants) sans l'exécuter.
 - Rappel pour l'utilisateur : ne pas committer les fichiers temporaires de l'éditeur (`*.tmp`, `*.depren`).
 - Assets : `ressources/old_SpriteSheets` contient des rips SNES utilisés comme placeholders. Ne pas en ajouter ; les nouveaux sprites sont faits maison (`.ase` dans `ressources/SpritesSheets`).
+- Tout élément graphique pixel art du jeu (sprites, fonds, cadres d'UI, curseurs, polices) est un **fichier dans `ressources/`**, jamais dessiné en code (`_draw()`, formes générées) ni via une `StyleBox` qui imiterait un sprite. Une maquette (HTML, etc.) peut dessiner provisoirement, mais doit lister les assets à produire avec leur chemin cible dans `ressources/`.
+- Outil pixel art : **LibreSprite** (installé sur la machine). Chaque asset a sa source `.ase` éditable dans LibreSprite, et son export `.png` juste à côté dans `ressources/` ; Godot n'importe que le `.png`. Un asset proposé par l'IA doit donc arriver sous forme de `.ase` (ou au minimum d'un `.png` à la bonne taille, que l'utilisateur ouvrira et enregistrera en `.ase`), jamais seulement sous forme de code.
 
 ## 6. Tenir la démarche à jour
 
