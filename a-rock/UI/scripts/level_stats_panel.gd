@@ -1,118 +1,187 @@
-extends Control
-signal back_requested
+# level_stats_panel.gd — sous-menu Status : dépenser l'XP en niveau de classe et en stats.
+extends MenuSubPanel
+# Hérite de MenuSubPanel (lui-même un PixelUIRoot : pixels source agrandis x2).
+#
+# Navigation : haut / bas = ligne (niveau de classe, puis les 5 stats),
+#              gauche / droite = personnage, Entrée = acheter, Échap = retour (géré par le menu).
 
-const CHARACTER_TAB_SCENE := preload("res://UI/scenes/CharacterTabButton.tscn")
+
 const STATS := ["determination", "courage", "passion", "spirit", "adaptability"]
+const FOCUS_COLOR := Color("#ffd27a")
+const NORMAL_COLOR := Color("#f1f4ff")
 
-@onready var character_tabs: HBoxContainer = $CharacterTabs
-@onready var stats_preview: VBoxContainer = $StatsPreview
-@onready var class_level_label: Label = $ClassLevelSection/ClassLevelLabel
-@onready var class_level_up_button: Button = $ClassLevelSection/ClassLevelUpButton
-@onready var back_button: Button = $BackButton
-@onready var cost_label: Label = $StatButtons/CostLevel
+@onready var switcher: PartyMemberSwitcher = %Switcher
+@onready var class_row: MenuRowButton = %ClassRow
+@onready var unlock_label: Label = %UnlockLabel
+@onready var hint_label: Label = %HintLabel
+@onready var max_ep_label: Label = %MaxEPLabel
+@onready var max_sp_label: Label = %MaxSPLabel
+@onready var xp_label: Label = %XPLabel
+@onready var stat_rows: Dictionary = {
+	"determination": %DeterminationRow,
+	"courage": %CourageRow,
+	"passion": %PassionRow,
+	"spirit": %SpiritRow,
+	"adaptability": %AdaptabilityRow,
+}
 
-var stat_buttons: Dictionary = {}
-var stat_row_labels: Dictionary = {}
-var character_tab_buttons: Array[Button] = []
 var selected_character: CharacterInstance
+var _focused_key := ""  # "class" ou nom de stat : la ligne sous le curseur
 
 
 func _ready() -> void:
+	super._ready()
+	class_row.pressed.connect(_on_class_row_pressed)
+	class_row.focus_entered.connect(_on_row_focused.bind("class"))
 	for stat_name in STATS:
-		var row := $StatButtons.get_node(stat_name.capitalize() + "Row")
-		var button: Button = row.get_node("Button")
-		stat_buttons[stat_name] = button
-		button.pressed.connect(_on_stat_level_up.bind(stat_name))
+		var row: MenuRowButton = stat_rows[stat_name]
+		row.pressed.connect(_on_stat_row_pressed.bind(stat_name))
+		row.focus_entered.connect(_on_row_focused.bind(stat_name))
+	switcher.character_changed.connect(_on_switcher_character_changed)
 
-	class_level_up_button.pressed.connect(_on_class_level_up_pressed)
-	back_button.pressed.connect(func(): back_requested.emit())
-	
-	
+	var rows: Array[Control] = [class_row]
+	for stat_name in STATS:
+		rows.append(stat_rows[stat_name])
+	link_vertical_loop(rows)
+
+
+# Gauche / droite changent de personnage. Dans _input (avant l'interface) :
+# sinon la navigation du focus consommerait ces touches avant nous.
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	if event.is_action_pressed("ui_left"):
+		switcher.select_previous()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_right"):
+		switcher.select_next()
+		get_viewport().set_input_as_handled()
+
+
+# --- Interface commune des sous-panneaux (appelée par exploration_menu.gd) ----------
+
 func refresh() -> void:
-	for child in character_tabs.get_children():
-		child.queue_free()
-	character_tab_buttons.clear()
-
-	for character in GameData.party:
-		var tab := CHARACTER_TAB_SCENE.instantiate()
-		character_tabs.add_child(tab)
-		tab.set_character(character)
-		tab.character_selected.connect(_on_character_selected)
-		character_tab_buttons.append(tab)
-
-	if not GameData.party.is_empty():
-		_on_character_selected(GameData.party[0])
-		character_tab_buttons[0].button_pressed = true
+	switcher.set_party(GameData.party)
+	_on_switcher_character_changed(switcher.get_character())
 
 
 func grab_initial_focus() -> void:
-	if not character_tab_buttons.is_empty():
-		character_tab_buttons[0].grab_focus()
+	class_row.grab_focus()
 
 
-func _on_character_selected(character: CharacterInstance) -> void:
+# --- Affichage -----------------------------------------------------------------------
+
+func _on_switcher_character_changed(character: CharacterInstance) -> void:
 	selected_character = character
-
-	for tab in character_tab_buttons:
-		tab.button_pressed = (tab.character == character)
-
-	_update_stats_preview()
-	_update_purchase_preview()
+	_update_all()
 
 
-func _update_stats_preview() -> void:
-	for child in stats_preview.get_children():
-		child.free()
+func _update_all() -> void:
+	if selected_character == null:
+		return
+	switcher.refresh_texts()
+	xp_label.text = str(GameData.xp_global)
 
-	var lines := [
-		"Détermination : %d" % selected_character.determination,
-		"Courage : %d" % selected_character.courage,
-		"Passion : %d" % selected_character.passion,
-		"Esprit : %d" % selected_character.spirit,
-		"Adaptabilité : %d" % selected_character.adaptability,
-		"EP max : %d" % selected_character.max_ep,
-		"SP max : %d" % selected_character.max_sp,
-	]
+	# Niveau de classe (même calcul de coût que CharacterInstance.try_level_up_class).
+	var class_cost := _class_cost()
+	var level := selected_character.class_level
+	if class_cost < 0:
+		class_row.set_texts("Class level", "%d" % level, "Max")
+		class_row.set_available(false)
+	else:
+		class_row.set_texts("Class level", "%d > %d" % [level, level + 1], "%d XP" % class_cost)
+		class_row.set_available(GameData.xp_global >= class_cost)
+	unlock_label.text = _next_unlock_text()
 
-	for line in lines:
-		var label := Label.new()
-		label.text = line
-		stats_preview.add_child(label)
+	# Stats : un seul coût pour toutes, il dépend du total de points déjà investis.
+	var stat_cost := _stat_cost()
+	for stat_name in STATS:
+		var row: MenuRowButton = stat_rows[stat_name]
+		var value: int = selected_character.get(stat_name)
+		if stat_cost < 0:
+			row.set_texts(stat_name.capitalize(), "%d" % value, "Max")
+			row.set_available(false)
+		else:
+			row.set_texts(stat_name.capitalize(), "%d > %d" % [value, value + 1], "%d XP" % stat_cost)
+			row.set_available(GameData.xp_global >= stat_cost)
+
+	_update_preview()
 
 
+# Colonne de droite : Max EP / Max SP, avec l'effet de la ligne sous le curseur.
+func _update_preview() -> void:
+	var ep_gain := 0
+	var sp_gain := 0
+	if _focused_key in STATS and _stat_cost() >= 0:
+		ep_gain = LvlConfig.ep_bonus_per_stat.get(_focused_key, 0)
+		sp_gain = LvlConfig.sp_bonus_per_stat.get(_focused_key, 0)
+	_show_preview_value(max_ep_label, selected_character.max_ep, ep_gain)
+	_show_preview_value(max_sp_label, selected_character.max_sp, sp_gain)
 
-func _total_stat_levels() -> int:
-	return selected_character.determination_lvl + selected_character.courage_lvl \
+
+func _show_preview_value(label: Label, current: int, gain: int) -> void:
+	label.text = "%d > %d" % [current, current + gain] if gain > 0 else str(current)
+	label.add_theme_color_override("font_color", FOCUS_COLOR if gain > 0 else NORMAL_COLOR)
+
+
+func _next_unlock_text() -> String:
+	var next_unlock: LevelUnlock = null
+	for unlock in selected_character.character_class.level_unlocks:
+		if unlock.level > selected_character.class_level and (next_unlock == null or unlock.level < next_unlock.level):
+			next_unlock = unlock
+	if next_unlock == null:
+		return "All class skills unlocked."
+	var names := PackedStringArray()
+	for skill in next_unlock.skills:
+		names.append(skill.skill_name)
+	return "Lv %d unlocks: %s" % [next_unlock.level, ", ".join(names)]
+
+
+func _on_row_focused(key: String) -> void:
+	_focused_key = key
+	_update_preview()
+	_show_row_hint()
+
+
+func _show_row_hint() -> void:
+	var cost := _class_cost() if _focused_key == "class" else _stat_cost()
+	var what := "class level" if _focused_key == "class" else _focused_key.capitalize()
+	if cost < 0:
+		hint_label.text = "%s is at its maximum." % what.capitalize()
+	elif GameData.xp_global < cost:
+		hint_label.text = "Not enough XP (%d needed)." % cost
+	else:
+		hint_label.text = "Enter: raise %s for %d XP" % [what, cost]
+
+
+# --- Achats --------------------------------------------------------------------------
+
+func _on_class_row_pressed() -> void:
+	if selected_character.try_level_up_class():
+		_after_purchase("Class level raised to %d!" % selected_character.class_level)
+	else:
+		_show_row_hint()
+
+
+func _on_stat_row_pressed(stat_name: String) -> void:
+	if selected_character.try_level_up_stat(stat_name):
+		_after_purchase("%s raised!" % stat_name.capitalize())
+	else:
+		_show_row_hint()
+
+
+func _after_purchase(message: String) -> void:
+	_update_all()
+	hint_label.text = message
+
+
+func _class_cost() -> int:
+	return LvlConfig.get_stat_level_cost(selected_character.class_level)
+
+
+func _stat_cost() -> int:
+	var total := selected_character.determination_lvl + selected_character.courage_lvl \
 		+ selected_character.passion_lvl + selected_character.spirit_lvl \
 		+ selected_character.adaptability_lvl
+	return LvlConfig.get_stat_level_cost(total)
 
-
-func _update_purchase_preview() -> void:
-	var total := _total_stat_levels()
-	var cost := LvlConfig.get_stat_level_cost(total)
-
-	for stat_name in STATS:
-		var current: int = selected_character.get(stat_name)
-		var text := "%d → %d" % [current, current + 1]
-		cost_label.text = "%d needed" % cost
-		stat_buttons[stat_name].text = text
-		stat_buttons[stat_name].disabled = (cost < 0) or (GameData.xp_global < cost)
-
-	var class_cost := LvlConfig.get_stat_level_cost(selected_character.class_level)
-	if class_cost < 0:
-		class_level_label.text = "Classe niveau %d (maximum)" % selected_character.class_level
-		class_level_up_button.disabled = true
-	else:
-		class_level_label.text = "Classe niveau %d → %d — %d XP" % [selected_character.class_level, selected_character.class_level + 1, class_cost]
-		class_level_up_button.disabled = GameData.xp_global < class_cost
-
-func _on_stat_level_up(stat_name: String) -> void:
-	if selected_character.try_level_up_stat(stat_name):
-		_update_stats_preview()
-		_update_purchase_preview()
-
-
-func _on_class_level_up_pressed() -> void:
-	if selected_character.try_level_up_class():
-		_update_stats_preview()
-		_update_purchase_preview()

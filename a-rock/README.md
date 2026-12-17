@@ -75,6 +75,11 @@ UI/                Menu d'exploration et ses panneaux (inventaire, compétences,
                    + écrans hors jeu (titre, chargement, création) : theme/main_theme.tres (cadres 9-slice, polices pixel),
                      PixelUIRoot (racine en pixels source x2), SpriteSheetRect (planche animée), SpriteFramesRect
                      (SpriteFrames animé dans un Control, sans SubViewport), ArrowSelector (« ◀ valeur ▶ »), CharacterCreationCard
+                   ExplorationMenu : page principale (MainPage, PixelUIRoot + thème : équipe, commandes, mode Row, infos, Quit)
+                     + les 5 sous-menus, chacun dans sa propre scène.
+                     Sous-menus : UI/scenes/menu/ (Status, Weapons, Skills, Inventory, EndDay), tous des MenuSubPanel
+                     (refresh, grab_initial_focus, handle_cancel pour Échap, keeps_main_page). Composants : PartyMemberSwitcher
+                     (« ◀ perso ▶ »), MenuRowButton (ligne icône / libellé / valeur / détail), PartyTargetList (« sur qui ? »)
   scenes/ scripts/ fonts/
 combats/           Scène de combat et sa logique
   behaviour/       CombatAction, StatusEffect/StatusInstance, StatModifier, CombatAnimationSet

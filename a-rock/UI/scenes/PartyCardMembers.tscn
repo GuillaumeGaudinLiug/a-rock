@@ -1,70 +1,148 @@
 [gd_scene format=3 uid="uid://cld2y8nmhp4pd"]
 
 [ext_resource type="Script" uid="uid://b2mfisja6wo5g" path="res://UI/scripts/party_card_members.gd" id="1_l8r5a"]
-[ext_resource type="LabelSettings" uid="uid://bv6lyykk674j4" path="res://UI/fonts/menu_label.tres" id="2_5f77e"]
+[ext_resource type="Script" path="res://UI/scripts/sprite_frames_rect.gd" id="2_frames"]
+[ext_resource type="Texture2D" path="res://ressources/SpritesSheets/ui/arrow_right.png" id="3_arrow"]
+[ext_resource type="Texture2D" path="res://ressources/SpritesSheets/ui/bar_frame.png" id="4_bar"]
+[ext_resource type="Texture2D" path="res://ressources/SpritesSheets/ui/bar_fill_ep.png" id="5_ep"]
+[ext_resource type="Texture2D" path="res://ressources/SpritesSheets/ui/bar_fill_sp.png" id="6_sp"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_xqxiv"]
-font_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_card"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
 
-[sub_resource type="Theme" id="Theme_dh1gw"]
-
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_jpbwf"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aajes"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oy3ng"]
-
-[node name="PartyCardMembers" type="HBoxContainer" unique_id=555477135]
-theme_override_constants/separation = 80
+[node name="PartyCardMembers" type="PanelContainer"]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_card")
 script = ExtResource("1_l8r5a")
 
-[node name="PreviewViewport" type="SubViewportContainer" parent="." unique_id=429602362]
-custom_minimum_size = Vector2(50, 50)
-custom_maximum_size = Vector2(50, 65)
-propagate_maximum_size = false
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SpriteSlot" type="HBoxContainer" parent="Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BackGap" type="CenterContainer" parent="Row/SpriteSlot"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(12, 0)
 layout_mode = 2
 
-[node name="SubViewport" type="SubViewport" parent="PreviewViewport" unique_id=1567147419]
-handle_input_locally = false
-render_target_update_mode = 4
+[node name="ToFrontArrow" type="TextureRect" parent="Row/SpriteSlot/BackGap"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("3_arrow")
+flip_h = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PreviewViewport/SubViewport" unique_id=1276270561]
-position = Vector2(30, 30)
-scale = Vector2(1.5, 1.5)
+[node name="Portrait" type="TextureRect" parent="Row/SpriteSlot"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 48)
+layout_mode = 2
+stretch_mode = 3
+script = ExtResource("2_frames")
 
-[node name="InfoColumn" type="VBoxContainer" parent="." unique_id=774428661]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(150, 150)
+[node name="FrontGap" type="CenterContainer" parent="Row/SpriteSlot"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(12, 0)
 layout_mode = 2
 
-[node name="NameLabel" type="Label" parent="InfoColumn" unique_id=1452289578]
+[node name="ToBackArrow" type="TextureRect" parent="Row/SpriteSlot/FrontGap"]
+unique_name_in_owner = true
 layout_mode = 2
-label_settings = SubResource("LabelSettings_xqxiv")
+texture = ExtResource("3_arrow")
 
-[node name="EPRow" type="HBoxContainer" parent="InfoColumn" unique_id=1100398841]
+[node name="Info" type="VBoxContainer" parent="Row"]
 layout_mode = 2
+custom_minimum_size = Vector2(200, 0)
+size_flags_vertical = 4
+theme_override_constants/separation = 0
 
-[node name="EPBar" type="ProgressBar" parent="InfoColumn/EPRow" unique_id=959841215]
-custom_minimum_size = Vector2(150, 20)
-layout_mode = 2
-theme = SubResource("Theme_dh1gw")
-theme_override_styles/background = SubResource("StyleBoxLine_jpbwf")
-show_percentage = false
-
-[node name="EPLabel" type="Label" parent="InfoColumn/EPRow" unique_id=1474664414]
-layout_mode = 2
-label_settings = ExtResource("2_5f77e")
-
-[node name="SPRow" type="HBoxContainer" parent="InfoColumn" unique_id=282733051]
+[node name="NameRow" type="HBoxContainer" parent="Row/Info"]
 layout_mode = 2
 
-[node name="SPBar" type="ProgressBar" parent="InfoColumn/SPRow" unique_id=316096456]
-custom_minimum_size = Vector2(150, 20)
+[node name="NameLabel" type="Label" parent="Row/Info/NameRow"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxEmpty_aajes")
-theme_override_styles/fill = SubResource("StyleBoxEmpty_oy3ng")
-show_percentage = false
+size_flags_horizontal = 3
 
-[node name="SPLabel" type="Label" parent="InfoColumn/SPRow" unique_id=1045530406]
+[node name="LevelLabel" type="Label" parent="Row/Info/NameRow"]
+unique_name_in_owner = true
 layout_mode = 2
-label_settings = ExtResource("2_5f77e")
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+
+[node name="ClassRow" type="HBoxContainer" parent="Row/Info"]
+layout_mode = 2
+
+[node name="ClassLabel" type="Label" parent="Row/Info/ClassRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+
+[node name="RowLabel" type="Label" parent="Row/Info/ClassRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EPRow" type="HBoxContainer" parent="Row/Info"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="EPName" type="Label" parent="Row/Info/EPRow"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "EP"
+
+[node name="EPBar" type="TextureProgressBar" parent="Row/Info/EPRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+nine_patch_stretch = true
+stretch_margin_left = 2
+stretch_margin_top = 2
+stretch_margin_right = 2
+stretch_margin_bottom = 2
+texture_under = ExtResource("4_bar")
+texture_progress = ExtResource("5_ep")
+
+[node name="EPValue" type="Label" parent="Row/Info/EPRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="SPRow" type="HBoxContainer" parent="Row/Info"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SPName" type="Label" parent="Row/Info/SPRow"]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "SP"
+
+[node name="SPBar" type="TextureProgressBar" parent="Row/Info/SPRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 100.0
+nine_patch_stretch = true
+stretch_margin_left = 2
+stretch_margin_top = 2
+stretch_margin_right = 2
+stretch_margin_bottom = 2
+texture_under = ExtResource("4_bar")
+texture_progress = ExtResource("6_sp")
+
+[node name="SPValue" type="Label" parent="Row/Info/SPRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+horizontal_alignment = 2

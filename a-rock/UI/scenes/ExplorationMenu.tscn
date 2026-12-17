@@ -1,415 +1,223 @@
 [gd_scene format=3 uid="uid://bwomo4yud11oo"]
 
 [ext_resource type="Script" uid="uid://dfnldiacvnnrp" path="res://UI/scripts/exploration_menu.gd" id="1_bs34l"]
-[ext_resource type="Script" uid="uid://ul0n8d8utvct" path="res://UI/scripts/weapons_panel.gd" id="2_b353f"]
-[ext_resource type="Script" uid="uid://xavyrgi65e1t" path="res://UI/scripts/return_to_prison_panel.gd" id="3_awccc"]
-[ext_resource type="Script" uid="uid://dkjpjyp5uaxsg" path="res://UI/scripts/inventory_panel.gd" id="3_xqxiv"]
-[ext_resource type="Script" uid="uid://4cwcwjnan54o" path="res://UI/scripts/level_stats_panel.gd" id="3_yknk0"]
-[ext_resource type="Script" uid="uid://cpywko06mf14j" path="res://UI/scripts/skills_panel.gd" id="5_iihh1"]
-[ext_resource type="LabelSettings" uid="uid://bv6lyykk674j4" path="res://UI/fonts/menu_label.tres" id="6_xfk2d"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_xqxiv"]
-font_size = 15
-font_color = Color(0, 0, 0, 1)
+[ext_resource type="Script" path="res://UI/scripts/pixel_ui_root.gd" id="7_pixel"]
+[ext_resource type="Theme" path="res://UI/theme/main_theme.tres" id="8_theme"]
+[ext_resource type="PackedScene" path="res://UI/scenes/menu/StatusPanel.tscn" id="9_status"]
+[ext_resource type="PackedScene" path="res://UI/scenes/menu/WeaponsPanel.tscn" id="10_weapons"]
+[ext_resource type="PackedScene" path="res://UI/scenes/menu/SkillsPanel.tscn" id="11_skills"]
+[ext_resource type="PackedScene" path="res://UI/scenes/menu/InventoryPanel.tscn" id="12_inventory"]
+[ext_resource type="PackedScene" path="res://UI/scenes/menu/EndDayPanel.tscn" id="13_endday"]
 
 [node name="ExplorationMenu" type="CanvasLayer" unique_id=1898646546]
 process_mode = 3
 script = ExtResource("1_bs34l")
 
-[node name="Root" type="Control" parent="." unique_id=1038195664]
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0196078, 0.0235294, 0.101961, 0.72)
+
+[node name="StatusPanel" parent="." instance=ExtResource("9_status")]
+
+[node name="WeaponsPanel" parent="." instance=ExtResource("10_weapons")]
+
+[node name="SkillsPanel" parent="." instance=ExtResource("11_skills")]
+
+[node name="InventoryPanel" parent="." instance=ExtResource("12_inventory")]
+
+[node name="MainPage" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 200.0
-offset_bottom = 150.0
+theme = ExtResource("8_theme")
+script = ExtResource("7_pixel")
 
-[node name="Background" type="ColorRect" parent="Root" unique_id=274414521]
-layout_mode = 0
-offset_top = -3.0
-offset_right = 664.0
-offset_bottom = 595.0
-color = Color(1, 1, 1, 0.5411765)
+[node name="Margin" type="MarginContainer" parent="MainPage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
 
-[node name="PartyList" type="VBoxContainer" parent="Root" unique_id=1158816883]
-layout_mode = 0
-offset_left = 50.0
-offset_top = 84.0
-offset_right = 348.0
-offset_bottom = 476.0
-theme_override_constants/separation = 20
+[node name="Columns" type="HBoxContainer" parent="MainPage/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
 
-[node name="MainPanel" type="VBoxContainer" parent="Root" unique_id=116313652]
-layout_mode = 0
-offset_left = 422.0
-offset_top = 66.0
-offset_right = 622.0
-offset_bottom = 566.0
-theme_override_constants/separation = 40
+[node name="PartyWindow" type="PanelContainer" parent="MainPage/Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="LevelStatsButton" type="Button" parent="Root/MainPanel" unique_id=1136232098]
-custom_minimum_size = Vector2(100, 50)
-custom_maximum_size = Vector2(200, 50)
+[node name="PartyContent" type="VBoxContainer" parent="MainPage/Margin/Columns/PartyWindow"]
+layout_mode = 2
+
+[node name="PartyList" type="VBoxContainer" parent="MainPage/Margin/Columns/PartyWindow/PartyContent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="HintLabel" type="Label" parent="MainPage/Margin/Columns/PartyWindow/PartyContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+horizontal_alignment = 1
+
+[node name="Side" type="VBoxContainer" parent="MainPage/Margin/Columns"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CommandWindow" type="PanelContainer" parent="MainPage/Margin/Columns/Side"]
+layout_mode = 2
+
+[node name="Commands" type="VBoxContainer" parent="MainPage/Margin/Columns/Side/CommandWindow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="StatusButton" type="Button" parent="MainPage/Margin/Columns/Side/CommandWindow/Commands"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Status"
+alignment = 0
 
-[node name="SkillsButton" type="Button" parent="Root/MainPanel" unique_id=356780568]
-custom_minimum_size = Vector2(100, 50)
-custom_maximum_size = Vector2(200, 50)
+[node name="SkillsButton" type="Button" parent="MainPage/Margin/Columns/Side/CommandWindow/Commands"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Skills"
+alignment = 0
 
-[node name="WeaponsButton" type="Button" parent="Root/MainPanel" unique_id=1924074720]
-custom_minimum_size = Vector2(100, 50)
-custom_maximum_size = Vector2(200, 50)
+[node name="WeaponsButton" type="Button" parent="MainPage/Margin/Columns/Side/CommandWindow/Commands"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Weapons"
+alignment = 0
 
-[node name="InventoryButton" type="Button" parent="Root/MainPanel" unique_id=948895077]
-custom_minimum_size = Vector2(100, 50)
-custom_maximum_size = Vector2(200, 50)
+[node name="InventoryButton" type="Button" parent="MainPage/Margin/Columns/Side/CommandWindow/Commands"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Inventory"
+alignment = 0
 
-[node name="ReturnToPrisonButton" type="Button" parent="Root/MainPanel" unique_id=1066625246]
-custom_minimum_size = Vector2(100, 50)
-custom_maximum_size = Vector2(200, 50)
+[node name="RowButton" type="Button" parent="MainPage/Margin/Columns/Side/CommandWindow/Commands"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "End the day"
+text = "Row"
+alignment = 0
 
-[node name="QuitButton" type="Button" parent="Root/MainPanel" unique_id=1898982589]
-custom_minimum_size = Vector2(100, 50)
-custom_maximum_size = Vector2(200, 50)
+[node name="EndDayButton" type="Button" parent="MainPage/Margin/Columns/Side/CommandWindow/Commands"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Quit Game"
+text = "End day"
+alignment = 0
 
-[node name="WeaponsPanel" type="Control" parent="Root" unique_id=1198815411]
+[node name="QuitButton" type="Button" parent="MainPage/Margin/Columns/Side/CommandWindow/Commands"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+alignment = 0
+
+[node name="Spacer" type="Control" parent="MainPage/Margin/Columns/Side"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InfoWindow" type="PanelContainer" parent="MainPage/Margin/Columns/Side"]
+layout_mode = 2
+
+[node name="Info" type="VBoxContainer" parent="MainPage/Margin/Columns/Side/InfoWindow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LocationLabel" type="Label" parent="MainPage/Margin/Columns/Side/InfoWindow/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="XPRow" type="HBoxContainer" parent="MainPage/Margin/Columns/Side/InfoWindow/Info"]
+layout_mode = 2
+
+[node name="XPName" type="Label" parent="MainPage/Margin/Columns/Side/InfoWindow/Info/XPRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "XP"
+
+[node name="XPLabel" type="Label" parent="MainPage/Margin/Columns/Side/InfoWindow/Info/XPRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CycleRow" type="HBoxContainer" parent="MainPage/Margin/Columns/Side/InfoWindow/Info"]
+layout_mode = 2
+
+[node name="CycleName" type="Label" parent="MainPage/Margin/Columns/Side/InfoWindow/Info/CycleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "Cycle"
+
+[node name="CycleLabel" type="Label" parent="MainPage/Margin/Columns/Side/InfoWindow/Info/CycleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="QuitOverlay" type="ColorRect" parent="MainPage"]
+unique_name_in_owner = true
 visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("2_b353f")
-
-[node name="CharacterTabs" type="HBoxContainer" parent="Root/WeaponsPanel" unique_id=1952663685]
-layout_mode = 0
-offset_left = 26.0
-offset_top = 23.0
-offset_right = 126.0
-offset_bottom = 123.0
-theme_override_constants/separation = 100
-
-[node name="WeaponListContainer" type="VBoxContainer" parent="Root/WeaponsPanel" unique_id=1583737599]
-custom_minimum_size = Vector2(50, 20)
-layout_mode = 0
-offset_left = 61.0
-offset_top = 126.0
-offset_right = 308.0
-offset_bottom = 398.0
-theme_override_constants/separation = 15
-
-[node name="StatsPreview" type="VBoxContainer" parent="Root/WeaponsPanel" unique_id=2042280439]
-layout_mode = 0
-offset_left = 356.0
-offset_top = 102.0
-offset_right = 496.0
-offset_bottom = 321.0
-
-[node name="EquipButton" type="Button" parent="Root/WeaponsPanel" unique_id=952418228]
-layout_mode = 0
-offset_left = 353.0
-offset_top = 341.0
-offset_right = 491.0
-offset_bottom = 374.0
-text = "Equip"
-
-[node name="LevelUpButton" type="Button" parent="Root/WeaponsPanel" unique_id=1178831726]
-layout_mode = 0
-offset_left = 31.0
-offset_top = 436.0
-offset_right = 266.0
-offset_bottom = 490.0
-text = "Improve Weapon"
-
-[node name="CostLabel" type="Label" parent="Root/WeaponsPanel" unique_id=1205148074]
-layout_mode = 0
-offset_left = 292.0
-offset_top = 469.0
-offset_right = 362.0
-offset_bottom = 518.0
-text = "
-"
-
-[node name="BackButton" type="Button" parent="Root/WeaponsPanel" unique_id=1907393030]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 538.0
-offset_right = 223.0
-offset_bottom = 572.0
-text = "Back"
-
-[node name="MaterialIcon" type="TextureRect" parent="Root/WeaponsPanel" unique_id=1142305551]
-layout_mode = 0
-offset_left = 285.0
-offset_top = 503.00003
-offset_right = 312.0
-offset_bottom = 522.3334
-scale = Vector2(1.5, 1.5)
-
-[node name="InventoryPanel" type="Control" parent="Root" unique_id=1723155307]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-script = ExtResource("3_xqxiv")
-
-[node name="CateroryTabs" type="HBoxContainer" parent="Root/InventoryPanel" unique_id=2131194351]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_constants/separation = 20
-
-[node name="ConsumableTabButton" type="Button" parent="Root/InventoryPanel/CateroryTabs" unique_id=1405123798]
-layout_mode = 2
-text = "Consumable"
-
-[node name="MaterialTabButton" type="Button" parent="Root/InventoryPanel/CateroryTabs" unique_id=1874002160]
-layout_mode = 2
-text = "Materials"
-
-[node name="KeyTabButton" type="Button" parent="Root/InventoryPanel/CateroryTabs" unique_id=509305388]
-layout_mode = 2
-text = "Key"
-
-[node name="ItemListContainer" type="VBoxContainer" parent="Root/InventoryPanel" unique_id=984249706]
-layout_mode = 0
-offset_left = 46.0
-offset_top = 117.0
-offset_right = 593.0
-offset_bottom = 418.0
-theme_override_constants/separation = 20
-
-[node name="DescriptionLabel" type="Label" parent="Root/InventoryPanel" unique_id=1020861599]
-layout_mode = 0
-offset_left = 139.0
-offset_top = 417.0
-offset_right = 512.0
-offset_bottom = 454.0
-
-[node name="CharacterTabs" type="HBoxContainer" parent="Root/InventoryPanel" unique_id=912822665]
-layout_mode = 0
-offset_left = 240.0
-offset_top = 345.0
-offset_right = 632.0
-offset_bottom = 460.0
-theme_override_constants/separation = 120
-
-[node name="BackButton" type="Button" parent="Root/InventoryPanel" unique_id=244132913]
-layout_mode = 0
-offset_left = 74.0
-offset_top = 529.0
-offset_right = 179.0
-offset_bottom = 571.0
-text = "Back"
-
-[node name="ReturnToPrisonPanel" type="Control" parent="Root" unique_id=1323384205]
-visible = false
-anchors_preset = 0
-offset_top = 4.0
-offset_right = 40.0
-offset_bottom = 4.0
-script = ExtResource("3_awccc")
-
-[node name="MessageLabel" type="Label" parent="Root/ReturnToPrisonPanel" unique_id=1938414974]
-layout_mode = 0
-offset_left = 17.0
-offset_top = 149.0
-offset_right = 387.0
-offset_bottom = 172.0
-label_settings = SubResource("LabelSettings_xqxiv")
-
-[node name="ConfirmButton" type="Button" parent="Root/ReturnToPrisonPanel" unique_id=686992825]
-custom_minimum_size = Vector2(120, 50)
-custom_maximum_size = Vector2(200, 80)
-layout_mode = 0
-offset_left = 210.0
-offset_top = 320.0
-offset_right = 330.0
-offset_bottom = 370.0
-text = "Confirm"
-
-[node name="BackButton" type="Button" parent="Root/ReturnToPrisonPanel" unique_id=1638938824]
-layout_mode = 0
-offset_left = 210.0
-offset_top = 395.0
-offset_right = 330.0
-offset_bottom = 445.0
-text = "Back"
-
-[node name="LevelStatsPanel" type="Control" parent="Root" unique_id=468393180]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-script = ExtResource("3_yknk0")
-
-[node name="CharacterTabs" type="HBoxContainer" parent="Root/LevelStatsPanel" unique_id=811650032]
-layout_mode = 0
-offset_left = 26.0
-offset_top = 23.0
-offset_right = 126.0
-offset_bottom = 123.0
-theme_override_constants/separation = 100
-
-[node name="ClassLevelSection" type="VBoxContainer" parent="Root/LevelStatsPanel" unique_id=1553984921]
-custom_minimum_size = Vector2(200, 80)
-custom_maximum_size = Vector2(250, 85)
-layout_mode = 0
-offset_left = 350.0
-offset_top = 33.0
-offset_right = 550.0
-offset_bottom = 118.0
-
-[node name="ClassLevelLabel" type="Label" parent="Root/LevelStatsPanel/ClassLevelSection" unique_id=518132042]
-layout_mode = 2
-
-[node name="ClassLevelUpButton" type="Button" parent="Root/LevelStatsPanel/ClassLevelSection" unique_id=811980754]
-custom_minimum_size = Vector2(200, 70)
-custom_maximum_size = Vector2(250, 70)
-layout_mode = 2
-text = "Class LvlUp"
-
-[node name="StatButtons" type="VBoxContainer" parent="Root/LevelStatsPanel" unique_id=1122597569]
-layout_mode = 0
-offset_left = 307.0
-offset_top = 138.0
-offset_right = 512.0
-offset_bottom = 468.0
-theme_override_constants/separation = 20
-
-[node name="DeterminationRow" type="HBoxContainer" parent="Root/LevelStatsPanel/StatButtons" unique_id=1800136998]
-custom_minimum_size = Vector2(200, 30)
-layout_mode = 2
-
-[node name="Button" type="Button" parent="Root/LevelStatsPanel/StatButtons/DeterminationRow" unique_id=491084710]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-
-[node name="CourageRow" type="HBoxContainer" parent="Root/LevelStatsPanel/StatButtons" unique_id=429055132]
-custom_minimum_size = Vector2(200, 30)
-layout_mode = 2
-
-[node name="Button" type="Button" parent="Root/LevelStatsPanel/StatButtons/CourageRow" unique_id=1279518388]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-
-[node name="PassionRow" type="HBoxContainer" parent="Root/LevelStatsPanel/StatButtons" unique_id=671379916]
-custom_minimum_size = Vector2(200, 30)
-layout_mode = 2
-
-[node name="Button" type="Button" parent="Root/LevelStatsPanel/StatButtons/PassionRow" unique_id=564734800]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-
-[node name="SpiritRow" type="HBoxContainer" parent="Root/LevelStatsPanel/StatButtons" unique_id=880825052]
-custom_minimum_size = Vector2(200, 30)
-layout_mode = 2
-
-[node name="Button" type="Button" parent="Root/LevelStatsPanel/StatButtons/SpiritRow" unique_id=1308764850]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-
-[node name="AdaptabilityRow" type="HBoxContainer" parent="Root/LevelStatsPanel/StatButtons" unique_id=957212389]
-custom_minimum_size = Vector2(200, 30)
-layout_mode = 2
-
-[node name="Button" type="Button" parent="Root/LevelStatsPanel/StatButtons/AdaptabilityRow" unique_id=154129123]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-
-[node name="CostLevel" type="Label" parent="Root/LevelStatsPanel/StatButtons" unique_id=733495609]
-layout_mode = 2
-label_settings = ExtResource("6_xfk2d")
-
-[node name="StatsPreview" type="VBoxContainer" parent="Root/LevelStatsPanel" unique_id=335146578]
-layout_mode = 0
-offset_left = 37.0
-offset_top = 167.0
-offset_right = 230.0
-offset_bottom = 453.0
-theme_override_constants/separation = 15
-
-[node name="BackButton" type="Button" parent="Root/LevelStatsPanel" unique_id=1861562452]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.1
-anchor_right = 0.1
-offset_left = 114.0
-offset_top = 499.0
-offset_right = 234.0
-offset_bottom = 568.0
-text = "Back"
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
 
-[node name="SkillsPanel" type="Control" parent="Root" unique_id=1194252359]
-visible = false
-anchors_preset = 0
-offset_top = 4.0
-offset_right = 40.0
-offset_bottom = 4.0
-script = ExtResource("5_iihh1")
+[node name="Center" type="CenterContainer" parent="MainPage/QuitOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="CasterTabs" type="HBoxContainer" parent="Root/SkillsPanel" unique_id=1836307750]
-layout_mode = 0
-offset_left = 113.0
-offset_top = 4.0
-offset_right = 459.0
-offset_bottom = 110.0
-theme_override_constants/separation = 120
+[node name="Dialog" type="PanelContainer" parent="MainPage/QuitOverlay/Center"]
+layout_mode = 2
 
-[node name="SkillListContainer" type="VBoxContainer" parent="Root/SkillsPanel" unique_id=1606779285]
-layout_mode = 0
-offset_left = 94.0
-offset_top = 119.0
-offset_right = 503.0
-offset_bottom = 361.0
-theme_override_constants/separation = 20
+[node name="Content" type="VBoxContainer" parent="MainPage/QuitOverlay/Center/Dialog"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="DescriptionLabel" type="Label" parent="Root/SkillsPanel" unique_id=800999710]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 385.0
-offset_right = 602.0
-offset_bottom = 427.0
+[node name="QuitLabel" type="Label" parent="MainPage/QuitOverlay/Center/Dialog/Content"]
+layout_mode = 2
+text = "Return to the title screen?
+Unsaved progress will be lost."
+horizontal_alignment = 1
 
-[node name="TargetTabs" type="HBoxContainer" parent="Root/SkillsPanel" unique_id=948155635]
-layout_mode = 0
-offset_left = 300.0
-offset_top = 392.0
-offset_right = 623.0
-offset_bottom = 524.0
-theme_override_constants/separation = 120
+[node name="Buttons" type="HBoxContainer" parent="MainPage/QuitOverlay/Center/Dialog/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="BackButton" type="Button" parent="Root/SkillsPanel" unique_id=1047777561]
-layout_mode = 0
-offset_left = 74.0
-offset_top = 529.0
-offset_right = 179.0
-offset_bottom = 571.0
-text = "Back"
+[node name="CancelQuitButton" type="Button" parent="MainPage/QuitOverlay/Center/Dialog/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "Cancel"
 
-[node name="QuitPanel" type="Control" parent="Root" unique_id=363460372]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="ConfirmQuitButton" type="Button" parent="MainPage/QuitOverlay/Center/Dialog/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(1, 0.541176, 0.478431, 1)
+theme_override_colors/font_hover_color = Color(1, 0.541176, 0.478431, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.541176, 0.478431, 1)
+text = "Quit"
 
-[node name="QuitGameButton" type="Button" parent="Root/QuitPanel" unique_id=715164925]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-
-[node name="TitleScreenButton" type="Button" parent="Root/QuitPanel" unique_id=639885185]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-
-[node name="LeaveMenu" type="Button" parent="Root" unique_id=2098372640]
-layout_mode = 0
-offset_right = 66.0
-offset_bottom = 56.0
-text = "X"
+[node name="EndDayPanel" parent="." instance=ExtResource("13_endday")]

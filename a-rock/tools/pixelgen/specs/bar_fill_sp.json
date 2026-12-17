@@ -1,0 +1,15 @@
+{
+	"name": "bar_fill_sp",
+	"dest": "ressources/SpritesSheets/ui/bar_fill_sp",
+	"type": "grid",
+	"_notes": "Remplissage de la jauge SP (texture_progress). Même forme que bar_frame, 9-slice marges de 2 px : reflet, couleur, ombre.",
+	"palette": { ".": "transparent", "h": "#bfe0ff", "m": "#5a9cf0", "s": "#2c4f9e" },
+	"frames": [[
+		"........",
+		".hhhhhh.",
+		".mmmmmm.",
+		".mmmmmm.",
+		".ssssss.",
+		"........"
+	]]
+}

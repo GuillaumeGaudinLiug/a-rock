@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://xavyrgi65e1t" path="res://UI/scripts/return_to_prison_panel.gd" id="1_script"]
+[ext_resource type="Theme" path="res://UI/theme/main_theme.tres" id="2_theme"]
+
+[node name="EndDayPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+keeps_main_page = true
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dialog" type="PanelContainer" parent="Center"]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Dialog"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Center/Dialog/Content"]
+layout_mode = 2
+text = "End the day?"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="Center/Dialog/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Dialog/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="BackButton" type="Button" parent="Center/Dialog/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "Cancel"
+
+[node name="ConfirmButton" type="Button" parent="Center/Dialog/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "End day"

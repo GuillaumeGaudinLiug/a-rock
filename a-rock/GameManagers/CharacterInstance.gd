@@ -93,6 +93,11 @@ func resync_attributes() -> CharacterInstance:
 		for skill in equipped_weapon.get_skills_by_level(weapon_level):
 			skill_icons[skill] = equipped_weapon.icon
 
+	# --- Les valeurs actuelles ne dépassent jamais les nouveaux maximums ---
+	# (ex. une arme qui donne -1 Max SP : sans ça, on afficherait « SP 11/10 »)
+	current_ep = mini(current_ep, max_ep)
+	current_sp = mini(current_sp, max_sp)
+
 	return self
 
 func to_dict() -> Dictionary:
@@ -232,7 +237,22 @@ func try_use_skill(skill: Skill, context: Dictionary) -> bool:
 	context["user"] = self
 	for effect in skill.effects:
 		effect.execute(context)
+
+	# Les effets ont pu changer des valeurs : on recalcule le lanceur et la cible.
+	resync_attributes()
+	var target = context.get("target")
+	if target is CharacterInstance and target != self:
+		target.resync_attributes()
 	return true
+
+# Équiper une arme (niveau 0 si jamais utilisée) puis recalculer les attributs :
+# les bonus de l'ancienne arme partent, ceux de la nouvelle arrivent.
+func equip_weapon(weapon: Weapon) -> void:
+	if not weapon_levels.has(weapon):
+		weapon_levels[weapon] = 0
+	equipped_weapon = weapon
+	resync_attributes()
+
 
 # Appliquer un changeme,t de row
 func set_row(new_row: PartyRow) -> void:

@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cpywko06mf14j" path="res://UI/scripts/skills_panel.gd" id="1_script"]
+[ext_resource type="Theme" path="res://UI/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://UI/scenes/PartyMemberSwitcher.tscn" id="3_switcher"]
+[ext_resource type="PackedScene" path="res://UI/scenes/PartyTargetList.tscn" id="4_targets"]
+
+[node name="SkillsPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Columns" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MainWindow" type="PanelContainer" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Columns/MainWindow"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Switcher" parent="Margin/Columns/MainWindow/Content" instance=ExtResource("3_switcher")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Header" type="Label" parent="Margin/Columns/MainWindow/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "Skills"
+
+[node name="SkillRows" type="VBoxContainer" parent="Margin/Columns/MainWindow/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="EmptyLabel" type="Label" parent="Margin/Columns/MainWindow/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "No skills."
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Margin/Columns/MainWindow/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescriptionLabel" type="Label" parent="Margin/Columns/MainWindow/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="HintLabel" type="Label" parent="Margin/Columns/MainWindow/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+horizontal_alignment = 1
+
+[node name="Side" type="VBoxContainer" parent="Margin/Columns"]
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleWindow" type="PanelContainer" parent="Margin/Columns/Side"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Columns/Side/TitleWindow"]
+layout_mode = 2
+text = "Skills"
+horizontal_alignment = 1
+
+[node name="CasterWindow" type="PanelContainer" parent="Margin/Columns/Side"]
+layout_mode = 2
+
+[node name="Caster" type="VBoxContainer" parent="Margin/Columns/Side/CasterWindow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="EPRow" type="HBoxContainer" parent="Margin/Columns/Side/CasterWindow/Caster"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Columns/Side/CasterWindow/Caster/EPRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "EP"
+
+[node name="CasterEPLabel" type="Label" parent="Margin/Columns/Side/CasterWindow/Caster/EPRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SPRow" type="HBoxContainer" parent="Margin/Columns/Side/CasterWindow/Caster"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Columns/Side/CasterWindow/Caster/SPRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "SP"
+
+[node name="CasterSPLabel" type="Label" parent="Margin/Columns/Side/CasterWindow/Caster/SPRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TargetList" parent="." instance=ExtResource("4_targets")]
+unique_name_in_owner = true
+layout_mode = 1

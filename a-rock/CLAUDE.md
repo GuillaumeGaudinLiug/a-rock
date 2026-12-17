@@ -25,6 +25,7 @@ Ce dépôt sert à **monter en compétence sur Godot**. Le but n'est pas d'avoir
 - **Persistant vs runtime** : `CharacterInstance` = sauvegardé ; `CombatParticipant` / `StatusInstance` = vivent le temps d'un combat. Ne jamais écrire de l'état de combat directement dans une `Resource` partagée (elles sont partagées entre toutes les instances).
 - **Communication** : appel direct à un autoload pour les services (`SfxManager.play`, `MenuManager.show_message`) ; signal (local ou `EffectSignalBus`) pour notifier l'UI d'un événement de gameplay.
 - **États** : passer par `GameManager.push_state/pop_state` ; la pause de l'arbre en dépend. Les nœuds qui doivent tourner en pause ont `PROCESS_MODE_ALWAYS`.
+- **Resync** : toute opération qui change une stat d'un `CharacterInstance` (niveau de stat, de classe ou d'arme, arme équipée, objet ou compétence utilisés…) se termine par `resync_attributes()`, de préférence **dans la méthode du modèle** (`try_level_up_*`, `equip_weapon`, `try_use_skill`) plutôt que dans l'écran. `resync_attributes()` recalcule les maximums et plafonne `current_ep` / `current_sp`.
 - **Stats** : toujours les 5 mêmes noms (`determination, courage, passion, spirit, adaptability`) + `max_ep, max_sp` ; certains accès se font par nom (`get(stat_name)`), donc une faute de frappe ne plante pas mais renvoie `null`/0.
 
 ## 3. Fichiers de scène et ressources

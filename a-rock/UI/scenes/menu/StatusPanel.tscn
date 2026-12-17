@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://4cwcwjnan54o" path="res://UI/scripts/level_stats_panel.gd" id="1_script"]
+[ext_resource type="Theme" path="res://UI/theme/main_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://UI/scenes/PartyMemberSwitcher.tscn" id="3_switcher"]
+[ext_resource type="PackedScene" path="res://UI/scenes/MenuRowButton.tscn" id="4_row"]
+
+[node name="StatusPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Columns" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MainWindow" type="PanelContainer" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Margin/Columns/MainWindow"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Switcher" parent="Margin/Columns/MainWindow/Content" instance=ExtResource("3_switcher")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ClassHeader" type="Label" parent="Margin/Columns/MainWindow/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "Class"
+
+[node name="ClassRow" parent="Margin/Columns/MainWindow/Content" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="UnlockLabel" type="Label" parent="Margin/Columns/MainWindow/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+
+[node name="StatsHeader" type="Label" parent="Margin/Columns/MainWindow/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "Stats"
+
+[node name="StatRows" type="VBoxContainer" parent="Margin/Columns/MainWindow/Content"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DeterminationRow" parent="Margin/Columns/MainWindow/Content/StatRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CourageRow" parent="Margin/Columns/MainWindow/Content/StatRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PassionRow" parent="Margin/Columns/MainWindow/Content/StatRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SpiritRow" parent="Margin/Columns/MainWindow/Content/StatRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AdaptabilityRow" parent="Margin/Columns/MainWindow/Content/StatRows" instance=ExtResource("4_row")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="Margin/Columns/MainWindow/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HintLabel" type="Label" parent="Margin/Columns/MainWindow/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+horizontal_alignment = 1
+
+[node name="Side" type="VBoxContainer" parent="Margin/Columns"]
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleWindow" type="PanelContainer" parent="Margin/Columns/Side"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Margin/Columns/Side/TitleWindow"]
+layout_mode = 2
+text = "Status"
+horizontal_alignment = 1
+
+[node name="SummaryWindow" type="PanelContainer" parent="Margin/Columns/Side"]
+layout_mode = 2
+
+[node name="Summary" type="VBoxContainer" parent="Margin/Columns/Side/SummaryWindow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MaxEPRow" type="HBoxContainer" parent="Margin/Columns/Side/SummaryWindow/Summary"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Columns/Side/SummaryWindow/Summary/MaxEPRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "Max EP"
+
+[node name="MaxEPLabel" type="Label" parent="Margin/Columns/Side/SummaryWindow/Summary/MaxEPRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MaxSPRow" type="HBoxContainer" parent="Margin/Columns/Side/SummaryWindow/Summary"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Columns/Side/SummaryWindow/Summary/MaxSPRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "Max SP"
+
+[node name="MaxSPLabel" type="Label" parent="Margin/Columns/Side/SummaryWindow/Summary/MaxSPRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="Margin/Columns/Side"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="XPWindow" type="PanelContainer" parent="Margin/Columns/Side"]
+layout_mode = 2
+
+[node name="XPRow" type="HBoxContainer" parent="Margin/Columns/Side/XPWindow"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Columns/Side/XPWindow/XPRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "XP"
+
+[node name="XPLabel" type="Label" parent="Margin/Columns/Side/XPWindow/XPRow"]
+unique_name_in_owner = true
+layout_mode = 2

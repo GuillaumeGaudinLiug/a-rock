@@ -1,0 +1,15 @@
+{
+	"name": "bar_fill_ep",
+	"dest": "ressources/SpritesSheets/ui/bar_fill_ep",
+	"type": "grid",
+	"_notes": "Remplissage de la jauge EP (texture_progress). Même forme que bar_frame, 9-slice marges de 2 px : reflet, couleur, ombre.",
+	"palette": { ".": "transparent", "h": "#c8f5a8", "m": "#62c95a", "s": "#2f7f3d" },
+	"frames": [[
+		"........",
+		".hhhhhh.",
+		".mmmmmm.",
+		".mmmmmm.",
+		".ssssss.",
+		"........"
+	]]
+}

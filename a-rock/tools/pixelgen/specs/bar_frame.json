@@ -1,0 +1,15 @@
+{
+	"name": "bar_frame",
+	"dest": "ressources/SpritesSheets/ui/bar_frame",
+	"type": "grid",
+	"_notes": "Fond des jauges EP / SP (TextureProgressBar, texture_under). 9-slice : marges de 2 px. Le remplissage (bar_fill_*) a la même forme et se pose par-dessus.",
+	"palette": { ".": "transparent", "d": "#05061a", "k": "#1c2250" },
+	"frames": [[
+		".dddddd.",
+		"dkkkkkkd",
+		"dkkkkkkd",
+		"dkkkkkkd",
+		"dkkkkkkd",
+		".dddddd."
+	]]
+}
