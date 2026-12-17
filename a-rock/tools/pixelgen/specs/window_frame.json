@@ -1,0 +1,40 @@
+{
+	"name": "window_frame",
+	"dest": "ressources/SpritesSheets/ui/window_frame",
+	"type": "grid",
+	"_notes": "Cadre 9-slice : marges de 4 px de chaque côté. Le centre (lignes 4 à 11) est un dégradé en 8 bandes, étiré verticalement par Godot.",
+	"palette": {
+		".": "transparent",
+		"k": "#0b0a1a",
+		"w": "#dfe7ff",
+		"s": "#8d9bcc",
+		"a": "#2e3f8a",
+		"b": "#2a397e",
+		"c": "#263372",
+		"d": "#222d66",
+		"e": "#1e275a",
+		"f": "#1a214e",
+		"g": "#161b42",
+		"h": "#121637"
+	},
+	"frames": [
+		[
+			".kkkkkkkkkkkkkk.",
+			"kwwwwwwwwwwwwwwk",
+			"kwsssssssssssswk",
+			"kwsaaaaaaaaaaswk",
+			"kwsaaaaaaaaaaswk",
+			"kwsbbbbbbbbbbswk",
+			"kwsccccccccccswk",
+			"kwsddddddddddswk",
+			"kwseeeeeeeeeeswk",
+			"kwsffffffffffswk",
+			"kwsggggggggggswk",
+			"kwshhhhhhhhhhswk",
+			"kwshhhhhhhhhhswk",
+			"kwsssssssssssswk",
+			"kwwwwwwwwwwwwwwk",
+			".kkkkkkkkkkkkkk."
+		]
+	]
+}

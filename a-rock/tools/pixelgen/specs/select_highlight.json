@@ -1,0 +1,23 @@
+{
+	"name": "select_highlight",
+	"dest": "ressources/SpritesSheets/ui/select_highlight",
+	"type": "grid",
+	"_notes": "Surbrillance du choix sélectionné (focus/hover), 9-slice : marges de 2 px.",
+	"palette": {
+		".": "transparent",
+		"l": "#6f86d6",
+		"f": "#34479a"
+	},
+	"frames": [
+		[
+			".llllll.",
+			"lffffffl",
+			"lffffffl",
+			"lffffffl",
+			"lffffffl",
+			"lffffffl",
+			"lffffffl",
+			".llllll."
+		]
+	]
+}

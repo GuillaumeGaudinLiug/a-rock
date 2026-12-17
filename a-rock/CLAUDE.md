@@ -48,6 +48,7 @@ Ce dépôt sert à **monter en compétence sur Godot**. Le but n'est pas d'avoir
 - Assets : `ressources/old_SpriteSheets` contient des rips SNES utilisés comme placeholders. Ne pas en ajouter ; les nouveaux sprites sont faits maison (`.ase` dans `ressources/SpritesSheets`).
 - Tout élément graphique pixel art du jeu (sprites, fonds, cadres d'UI, curseurs, polices) est un **fichier dans `ressources/`**, jamais dessiné en code (`_draw()`, formes générées) ni via une `StyleBox` qui imiterait un sprite. Une maquette (HTML, etc.) peut dessiner provisoirement, mais doit lister les assets à produire avec leur chemin cible dans `ressources/`.
 - Outil pixel art : **LibreSprite** (installé sur la machine). Chaque asset a sa source `.ase` éditable dans LibreSprite, et son export `.png` juste à côté dans `ressources/` ; Godot n'importe que le `.png`. Un asset proposé par l'IA doit donc arriver sous forme de `.ase` (ou au minimum d'un `.png` à la bonne taille, que l'utilisateur ouvrira et enregistrera en `.ase`), jamais seulement sous forme de code.
+- Génération de premiers jets : `tools/pixelgen/` (ignoré par Godot via `tools/.gdignore`). Une spec JSON dans `tools/pixelgen/specs/` → `build.ps1` (frames PNG via Godot → `.ase` via LibreSprite → planche `.png`). `build.ps1` refuse d'écraser un `.ase` existant (retouché) sans `-Force`. Après retouche dans LibreSprite : `export.ps1 <fichier.ase>` pour régénérer la planche.
 
 ## 6. Tenir la démarche à jour
 

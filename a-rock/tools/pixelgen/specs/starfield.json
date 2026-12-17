@@ -1,0 +1,16 @@
+{
+	"name": "starfield",
+	"dest": "ressources/SpritesSheets/ui/starfield",
+	"type": "starfield",
+	"_notes": "Fond des écrans hors jeu, à la taille d'écran en pixels source (1152x648 / 2).",
+	"width": 576,
+	"height": 324,
+	"seed": 7,
+	"background": "#07060f",
+	"layers": [
+		{ "count": 260, "colors": ["#1c1a33", "#232044", "#2a2650"], "shape": "dot" },
+		{ "count": 110, "colors": ["#5e6a9c", "#4f5a8a", "#6b5f9e"], "shape": "dot" },
+		{ "count": 40, "colors": ["#f1f4ff", "#dfe7ff", "#ffe7a8"], "shape": "dot" },
+		{ "count": 6, "colors": ["#f1f4ff", "#ffe7a8"], "shape": "cross" }
+	]
+}

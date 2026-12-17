@@ -84,7 +84,8 @@ donjon/            Exploration
   common/          Briques réutilisables : Room, Door, SceneDoor, Obstacle, joueur, ExplorationTemplate.tscn
   prison/          Hub + SavePoint
   workline/ loveline/  Zones de donjon
-ressources/        Sprites (.ase Aseprite), sons ; old_SpriteSheets = rips SNES servant de placeholders
+ressources/        Sprites (.ase LibreSprite + .png exporté), sons ; SpritesSheets/ui = sprites d'interface ; old_SpriteSheets = rips SNES servant de placeholders
+tools/pixelgen/    Hors Godot (.gdignore) : génération de premiers jets pixel art (spec JSON → .ase LibreSprite → .png)
 ```
 
 ### Modèle de données (data-driven par `Resource`)

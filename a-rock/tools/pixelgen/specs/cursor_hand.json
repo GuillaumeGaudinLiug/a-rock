@@ -1,0 +1,35 @@
+{
+	"name": "cursor_hand",
+	"dest": "ressources/SpritesSheets/ui/cursor_hand",
+	"type": "grid",
+	"palette": {
+		".": "transparent",
+		"k": "#0b0a1a",
+		"w": "#f1f4ff",
+		"s": "#9aa9d6"
+	},
+	"frames": [
+		[
+			"...kkkk.......",
+			"..kwwwwkkkkk..",
+			".kwwwwwwwwwwk.",
+			"kwwwwwkkkkkk..",
+			"kwwwwwwwk.....",
+			"kswwwwkk......",
+			"kswwwwwwk.....",
+			".kssswkk......",
+			"..kkkk........"
+		],
+		[
+			"....kkkk......",
+			"...kwwwwkkkkk.",
+			"..kwwwwwwwwwwk",
+			".kwwwwwkkkkkk.",
+			".kwwwwwwwk....",
+			".kswwwwkk.....",
+			".kswwwwwwk....",
+			"..kssswkk.....",
+			"...kkkk......."
+		]
+	]
+}
