@@ -1,0 +1,22 @@
+{
+	"name": "arrow_right",
+	"dest": "ressources/SpritesSheets/ui/arrow_right",
+	"type": "grid",
+	"_notes": "Flèche des sélecteurs (ArrowSelector). La flèche gauche est la même, retournée (flip_h).",
+	"palette": {
+		".": "transparent",
+		"w": "#f1f4ff",
+		"s": "#8d9bcc"
+	},
+	"frames": [
+		[
+			"w....",
+			"ww...",
+			"www..",
+			"wwww.",
+			"wwws.",
+			"wws..",
+			"ws..."
+		]
+	]
+}

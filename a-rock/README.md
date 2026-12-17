@@ -54,10 +54,10 @@ TitleScreen ──► CharacterCreation (1 à 3 personnalités, choix de classe 
 | Nom               | Fichier                               | Rôle |
 |-------------------|---------------------------------------|------|
 | `GameManager`     | `GameManagers/GameManager.gd`         | Machine à états (`EXPLORATION, COMBAT, MENU, CUTSCENE, TITLESCREEN`) avec pile push/pop ; met l'arbre en pause en MENU/COMBAT ; verrou d'interaction. |
-| `GameData`        | `GameManagers/GameData.gd`            | État de partie : équipe (`CharacterInstance`), inventaire (`resource_path → quantité`), XP, flags d'histoire et de coffres, cycle. |
+| `GameData`        | `GameManagers/GameData.gd`            | État de partie : équipe (`CharacterInstance`), inventaire (`resource_path → quantité`), XP, flags d'histoire et de coffres, cycle, emplacement de sauvegarde (`save_slot`). `reset()` remet tout à zéro pour une nouvelle partie : **toute nouvelle variable de partie doit y être ajoutée**. |
 | `Database`        | `database/Database.tscn`              | Catalogues exportés : toutes les classes, armes, objets. |
 | `LvlConfig`       | `database/lvlup/LvlConfig.tscn`       | Équilibrage : coûts XP par niveau, bonus EP/SP par stat investie. |
-| `SaveManager`     | `GameManagers/SaveManager.gd`         | Sauvegarde JSON dans `user://saves/slot_N.save` (chiffrement optionnel). `load_game_from_path(path)` charge n'importe quel fichier (ex. sauvegardes de test dans `res://debug/saves/`). |
+| `SaveManager`     | `GameManagers/SaveManager.gd`         | Sauvegarde JSON dans `user://saves/slot_N.save` (chiffrement optionnel). `load_game_from_path(path)` charge n'importe quel fichier (ex. sauvegardes de test dans `res://debug/saves/`) ; `read_save_data(path)` lit sans appliquer (aperçu) ; `find_free_slot()`, `delete_save(slot)`. L'emplacement de la partie en cours est `GameData.save_slot` (-1 = nouvelle partie, un slot libre est pris à la 1re sauvegarde). |
 | `MenuManager`     | `GameManagers/MenuManager.tscn` + `UI/scripts/menu_manager.gd` | HUD (messages en file d'attente, prompt d'interaction) + menu d'exploration. |
 | `SfxManager`      | `GameManagers/SfxManager.gd`          | Pool de 8 `AudioStreamPlayer` (bus SFX). |
 | `MusicManager`    | `GameManagers/MusicManager.gd`        | Musique avec fondu (bus Music). |
@@ -72,6 +72,9 @@ TitleScreen ──► CharacterCreation (1 à 3 personnalités, choix de classe 
 GameManagers/      Autoloads + CharacterInstance (personnage persistant) + InteractableObject (base des interactions)
 MainScenes/        Écran titre, création d'équipe, chargement, transitions (combat, chargement)
 UI/                Menu d'exploration et ses panneaux (inventaire, compétences, armes, stats, retour prison)
+                   + écrans hors jeu (titre, chargement, création) : theme/main_theme.tres (cadres 9-slice, polices pixel),
+                     PixelUIRoot (racine en pixels source x2), SpriteSheetRect (planche animée), SpriteFramesRect
+                     (SpriteFrames animé dans un Control, sans SubViewport), ArrowSelector (« ◀ valeur ▶ »), CharacterCreationCard
   scenes/ scripts/ fonts/
 combats/           Scène de combat et sa logique
   behaviour/       CombatAction, StatusEffect/StatusInstance, StatModifier, CombatAnimationSet

@@ -1,0 +1,22 @@
+{
+	"name": "focus_frame",
+	"dest": "ressources/SpritesSheets/ui/focus_frame",
+	"type": "grid",
+	"_notes": "Contour de focus (LineEdit, style focus, dessiné PAR-DESSUS le style normal), 9-slice : marges de 2 px. Centre transparent.",
+	"palette": {
+		".": "transparent",
+		"y": "#ffd27a"
+	},
+	"frames": [
+		[
+			".yyyyyy.",
+			"y......y",
+			"y......y",
+			"y......y",
+			"y......y",
+			"y......y",
+			"y......y",
+			".yyyyyy."
+		]
+	]
+}

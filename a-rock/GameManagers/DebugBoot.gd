@@ -24,10 +24,16 @@ func _ready() -> void:
 		return
 
 	var path := save_value
+	var loaded := false
 	if save_value.is_valid_int():
-		path = SaveManager.SAVE_DIR + "slot_%d.save" % save_value.to_int()
+		# Par numéro : comme Load Game, les sauvegardes suivantes iront dans ce slot.
+		path = SaveManager.get_slot_path(save_value.to_int())
+		loaded = SaveManager.load_game(save_value.to_int())
+	else:
+		# Par chemin (sauvegarde de test) : une sauvegarde en jeu prendra un slot libre.
+		loaded = SaveManager.load_game_from_path(path)
 
-	if not SaveManager.load_game_from_path(path):
+	if not loaded:
 		push_warning("DebugBoot : impossible de charger %s" % path)
 		return
 

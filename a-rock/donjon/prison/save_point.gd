@@ -8,7 +8,6 @@ extends Area2D
 		_update_shape()
 		queue_redraw()
 
-@export var save_slot: int = 0
 @export var show_debug_rect: bool = true
 @export var use_sfx: AudioStream
 
@@ -51,12 +50,17 @@ func _on_body_entered(body: Node2D) -> void:
 
 	GameData.current_scene_path = get_tree().current_scene.scene_file_path
 
-	SaveManager.save_game(save_slot)
+	# Nouvelle partie jamais sauvegardée : on lui attribue le premier emplacement libre.
+	# Ensuite elle garde toujours le même (GameData.save_slot).
+	if GameData.save_slot < 0:
+		GameData.save_slot = SaveManager.find_free_slot()
+
+	SaveManager.save_game(GameData.save_slot)
 	MenuManager.show_message("Game Saved")
-	
+
 	if use_sfx != null:
 		SfxManager.play(use_sfx)
-	print("Partie sauvegardée (slot %d)." % save_slot)
+	print("Partie sauvegardée (slot %d)." % GameData.save_slot)
 
 	await get_tree().create_timer(0.5).timeout
 	can_save = true

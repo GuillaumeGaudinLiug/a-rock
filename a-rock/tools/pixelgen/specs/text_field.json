@@ -1,0 +1,24 @@
+{
+	"name": "text_field",
+	"dest": "ressources/SpritesSheets/ui/text_field",
+	"type": "grid",
+	"_notes": "Champ de saisie (LineEdit, style normal), 9-slice : marges de 2 px. Creusé : bord sombre en haut, clair en bas.",
+	"palette": {
+		".": "transparent",
+		"d": "#05061a",
+		"m": "#4f5a8a",
+		"f": "#0d1030"
+	},
+	"frames": [
+		[
+			".dddddd.",
+			"dffffffm",
+			"dffffffm",
+			"dffffffm",
+			"dffffffm",
+			"dffffffm",
+			"dffffffm",
+			".mmmmmm."
+		]
+	]
+}
