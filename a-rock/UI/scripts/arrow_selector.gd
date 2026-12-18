@@ -19,12 +19,17 @@ signal selection_changed(index: int)
 		selected = value
 		_refresh()
 
+# true : valider (Entrée / clic au centre) passe à la valeur suivante (écran de création).
+# false : valider émet seulement `pressed`, pour que l'écran décide (menu de combat).
+@export var press_cycles := true
+
 @onready var _left_arrow: TextureRect = $LeftArrow
 @onready var _right_arrow: TextureRect = $RightArrow
 
 
 func _ready() -> void:
-	pressed.connect(select_next)
+	if press_cycles:
+		pressed.connect(select_next)
 	_left_arrow.gui_input.connect(_on_arrow_gui_input.bind(-1))
 	_right_arrow.gui_input.connect(_on_arrow_gui_input.bind(1))
 	_refresh()

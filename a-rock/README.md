@@ -83,7 +83,7 @@ UI/                Menu d'exploration et ses panneaux (inventaire, compétences,
   scenes/ scripts/ fonts/
 combats/           Scène de combat et sa logique
   behaviour/       CombatAction, StatusEffect/StatusInstance, StatModifier, CombatAnimationSet
-  elements/        CombatTargetView (sprite + barres + clic), DamagePopup, TargetScope
+  elements/        CombatTargetView (sprite + jauges + cadre de cible et main), DamagePopup, TargetScope
   vfxCombatScripts/ Étapes de VFX composables (VfxStep : projectile, impact, particules)
 database/          Données du jeu (Resources .tres) + scripts qui les définissent
   character_classes/ Weapons/ skills/ effects/ statuses/ inventory/ chests/ lvlup/
@@ -128,7 +128,7 @@ Patron : `execute(context)` gère esquive + SFX + émission du signal, puis appe
 1. `ExplorationScene._process` accumule la distance parcourue → tirage de rencontre tous les 60 px.
 2. `CombatManager.start_encounter` : push état COMBAT (pause), transition, instanciation de `CombatScene` en `PROCESS_MODE_ALWAYS`.
 3. `combat_scene._ready` : construit les participants, applique compétences passives et statuts `ON_BATTLE_START`, lance `_run_combat_loop`.
-4. Boucle : `TurnManager.get_next_actor()` (jauge alimentée par `adaptability`, seuil 200) → statuts `ON_TURN_START` → action (menu `ActionMenu` pour le joueur, `EnemyBehavior.choose_action` pour l'IA) → VFX → `CombatAction.execute()` → popups via `EffectSignalBus` → statuts `ON_TURN_END` + décompte.
+4. Boucle : `TurnManager.get_next_actor()` (jauge alimentée par `adaptability`, seuil 200) → statuts `ON_TURN_START` → action (menu `ActionMenu` pour le joueur : barre compacte « ◀ catégorie ▶ » + liste dépliée, puis ciblage aux flèches ou à la souris (test de rectangle, pas d’Area2D : l’arbre est en pause pendant le combat) ; il émet `action_confirmed(CombatAction)`, `EnemyBehavior.choose_action` pour l'IA) → VFX → `CombatAction.execute()` → popups via `EffectSignalBus` → statuts `ON_TURN_END` + décompte.
 5. Fin : `CombatManager.resolve_victory/resolve_defeat`, synchronisation EP/SP vers les `CharacterInstance`, pop d'état.
 
 ### Exploration

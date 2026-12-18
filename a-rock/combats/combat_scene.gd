@@ -34,8 +34,9 @@ var player_participants: Array[CombatParticipant] = []
 
 
 func _ready() -> void:
-	combat_camera.position = Vector2(120, 100)  # ajuste le Y selon le nombre de lignes (ROW_SPACING_Y * nb participants / 2)
-	combat_camera.zoom = Vector2(1.5, 1.5) 
+	combat_camera.position = Vector2(190, 100)  # ajuste le Y selon le nombre de lignes (ROW_SPACING_Y * nb participants / 2) ; X décalé pour laisser la place au menu à droite
+	# Zoom ENTIER obligatoire en pixel art (1, 2…) : avec 1.5, un pixel fait tantôt 1, tantôt 2 pixels écran.
+	combat_camera.zoom = Vector2(1, 1)
 	combat_camera.make_current()
 	#Ouverture du bus de signal des effets pour alimenter les damagePopup
 	EffectSignalBus.effect_applied.connect(_on_effect_applied)

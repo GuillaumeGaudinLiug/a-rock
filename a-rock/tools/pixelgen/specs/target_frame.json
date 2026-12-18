@@ -1,0 +1,19 @@
+{
+	"name": "target_frame",
+	"dest": "ressources/SpritesSheets/ui/target_frame",
+	"type": "grid",
+	"_notes": "Cadre à coins autour d'une cible valide en combat (NinePatchRect, marges 3 px) : montre la zone cliquable. Blanc + contour sombre ; la couleur (pâle / jaune pour la cible choisie) est appliquée par modulate.",
+	"palette": { ".": "transparent", "w": "#ffffff", "k": "#0b0a1a" },
+	"frames": [[
+		"kkkk..kkkk",
+		"kwwk..kwwk",
+		"kwkk..kkwk",
+		"kk......kk",
+		"..........",
+		"..........",
+		"kk......kk",
+		"kwkk..kkwk",
+		"kwwk..kwwk",
+		"kkkk..kkkk"
+	]]
+}

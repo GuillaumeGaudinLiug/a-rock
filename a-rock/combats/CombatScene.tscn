@@ -54,4 +54,4 @@ vertical_alignment = 1
 
 [node name="CombatCamera" type="Camera2D" parent="." unique_id=1488651866]
 position = Vector2(117, 71)
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(1, 1)

@@ -4,11 +4,6 @@ var _original_offset := Vector2.ZERO
 var _is_shaking := false
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		shake(8.0, 0.15)
-
-
 func shake(intensity: float = 8.0, duration: float = 0.15) -> void:
 	if _is_shaking:
 		return

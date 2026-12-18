@@ -2,68 +2,88 @@
 
 [ext_resource type="Script" uid="uid://buwfmdpj2e0ww" path="res://combats/action_menu.gd" id="1_0fmue"]
 [ext_resource type="Resource" uid="uid://c5ynnt1h6dwiv" path="res://database/skills/defense_base.tres" id="2_lbct4"]
+[ext_resource type="Theme" path="res://UI/theme/main_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" path="res://UI/scenes/ArrowSelector.tscn" id="4_selector"]
 
 [node name="ActionMenu" type="Control" unique_id=1309334554]
 layout_mode = 3
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
-grow_horizontal = 2
-grow_vertical = 0
+anchors_preset = 0
+mouse_filter = 2
+theme = ExtResource("3_theme")
 script = ExtResource("1_0fmue")
 defend_skill = ExtResource("2_lbct4")
 
-[node name="SkillListContainer" type="VBoxContainer" parent="." unique_id=785396235]
+[node name="HelpWindow" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 8.0
+offset_right = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="HelpLabel" type="Label" parent="HelpWindow"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ListWindow" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
 layout_mode = 0
-offset_left = 288.0
-offset_top = -375.0
-offset_right = 573.0
-offset_bottom = -71.0
 
-[node name="ItemListContainer" type="VBoxContainer" parent="." unique_id=1945869879]
-layout_mode = 0
-offset_left = 301.0
-offset_top = -386.0
-offset_right = 592.0
-offset_bottom = -70.0
-
-[node name="CategoryTabs" type="HBoxContainer" parent="." unique_id=396611943]
-layout_mode = 0
-offset_left = 181.0
-offset_top = -38.0
-offset_right = 592.0
-offset_bottom = 37.0
-theme_override_constants/separation = 25
-
-[node name="SkillsTabButton" type="Button" parent="CategoryTabs" unique_id=1484165401]
-custom_minimum_size = Vector2(80, 0)
-custom_maximum_size = Vector2(100, -1)
+[node name="ListContent" type="VBoxContainer" parent="ListWindow"]
+custom_minimum_size = Vector2(176, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "SKills"
+theme_override_constants/separation = 0
 
-[node name="ItemsTabButton" type="Button" parent="CategoryTabs" unique_id=317098082]
-custom_minimum_size = Vector2(80, 0)
-custom_maximum_size = Vector2(100, -1)
+[node name="ListRows" type="VBoxContainer" parent="ListWindow/ListContent"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Items"
+theme_override_constants/separation = 0
 
-[node name="DefendTabButton" type="Button" parent="CategoryTabs" unique_id=275501425]
-custom_minimum_size = Vector2(80, 0)
-custom_maximum_size = Vector2(100, -1)
+[node name="ListEmptyLabel" type="Label" parent="ListWindow/ListContent"]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Defend"
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+text = "Nothing usable."
+horizontal_alignment = 1
 
-[node name="RowTabButton" type="Button" parent="CategoryTabs" unique_id=235957632]
-custom_minimum_size = Vector2(80, 0)
-custom_maximum_size = Vector2(100, -1)
+[node name="Bar" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="BarContent" type="HBoxContainer" parent="Bar"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Row"
+theme_override_constants/separation = 4
+
+[node name="ActorLabel" type="Label" parent="Bar/BarContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.682353, 0.839216, 1)
+
+[node name="CategorySelector" parent="Bar/BarContent" instance=ExtResource("4_selector")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+options = PackedStringArray("Skills", "Items", "Defend", "Row")
+press_cycles = false

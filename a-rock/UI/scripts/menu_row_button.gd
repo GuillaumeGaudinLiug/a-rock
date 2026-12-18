@@ -51,3 +51,10 @@ func set_dimmed(dimmed: bool) -> void:
 func _refresh_title_color() -> void:
 	var color := FOCUS_COLOR if has_focus() else (DIM_COLOR if _dimmed else NORMAL_COLOR)
 	_title.add_theme_color_override("font_color", color)
+
+
+# Largeur des colonnes valeur / détail (par défaut 52 / 64) : à réduire dans les
+# fenêtres étroites, comme la liste du menu de combat.
+func set_column_widths(value_width: float, detail_width: float) -> void:
+	_value.custom_minimum_size.x = value_width
+	_detail.custom_minimum_size.x = detail_width
