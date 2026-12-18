@@ -10,20 +10,19 @@ func _play_action_animation(actor: CombatParticipant, action: CombatAction) -> v
 	if view == null:
 		return
 
-	# Lancer le frame specific du skill
+	# Animation propre au skill, sinon animation de combat par défaut
+	var frames: SpriteFrames = null
 	if action.type == CombatAction.ActionType.SKILL and action.skill != null:
-		var frames := action.skill.get_animation_frames(actor.get_animation_set())
-		view.sprite.sprite_frames = frames
-		if frames != null and frames.has_animation("default"):
-			view.sprite.play("default")
-		return
+		frames = action.skill.get_animation_frames(actor.get_animation_set())
+	if frames == null:
+		frames = actor.get_animation_set().get_frames(CombatAnimationSet.State.COMBAT)
 
-	# Lancement de l'animation de combat par defaut
-	var frames := actor.get_animation_set().get_frames(CombatAnimationSet.State.COMBAT)
+	# Pas d'animation fournie (ex. ennemis sans animation d'attaque) : on garde l'animation
+	# en cours. Affecter null viderait l'AnimatedSprite2D, qui ne dessinerait plus rien.
+	if frames == null or not frames.has_animation("default"):
+		return
 	view.sprite.sprite_frames = frames
-	if frames != null and frames.has_animation("default"):
-		view.sprite.play("default")
-	return
+	view.sprite.play("default")
 
 
 # Damage animation

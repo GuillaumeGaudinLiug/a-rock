@@ -115,7 +115,7 @@ func _has_resources(skill: Skill) -> bool:
 
 func _on_skill_row_focused(skill: Skill) -> void:
 	description_label.text = skill.description
-	hint_label.text = _use_problem(skill) if _use_problem(skill) != "" else "Enter: use %s" % skill.skill_name
+	hint_label.text = _use_problem(skill) if _use_problem(skill) != "" else "E: use %s" % skill.skill_name
 
 
 func _use_problem(skill: Skill) -> String:

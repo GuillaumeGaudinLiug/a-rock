@@ -247,6 +247,11 @@ func try_use_skill(skill: Skill, context: Dictionary) -> bool:
 
 # Équiper une arme (niveau 0 si jamais utilisée) puis recalculer les attributs :
 # les bonus de l'ancienne arme partent, ceux de la nouvelle arrivent.
+# KO = EP ou SP à 0 (même règle que CombatParticipant.is_alive()).
+func is_alive() -> bool:
+	return current_ep > 0 and current_sp > 0
+
+
 func equip_weapon(weapon: Weapon) -> void:
 	if not weapon_levels.has(weapon):
 		weapon_levels[weapon] = 0

@@ -1,17 +1,12 @@
 [gd_scene format=3 uid="uid://cu2m4xnc27kmx"]
 
 [ext_resource type="Script" uid="uid://d0xcbhhfj005j" path="res://combats/elements/combat_target_view.gd" id="1_2pvfi"]
-[ext_resource type="Texture2D" uid="uid://lphyaka20ygf" path="res://ressources/old_SpriteSheets/SNES - Final Fantasy V - Effects - Weapons Effects.png" id="3_8py7k"]
 [ext_resource type="Texture2D" path="res://ressources/SpritesSheets/ui/bar_frame.png" id="4_bar"]
 [ext_resource type="Texture2D" path="res://ressources/SpritesSheets/ui/bar_fill_ep.png" id="5_ep"]
 [ext_resource type="Texture2D" path="res://ressources/SpritesSheets/ui/bar_fill_sp.png" id="6_sp"]
 [ext_resource type="FontFile" uid="uid://pdy85g1xnws4" path="res://ressources/fonts/silkscreen/Silkscreen-Regular.ttf" id="7_font"]
 [ext_resource type="Texture2D" path="res://ressources/SpritesSheets/ui/target_frame.png" id="8_frame"]
 [ext_resource type="Texture2D" path="res://ressources/SpritesSheets/ui/cursor_hand.png" id="9_hand"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u8ad6"]
-atlas = ExtResource("3_8py7k")
-region = Rect2(611.938, 632.9124, 10.949585, 16.419006)
 
 [node name="CombatTargetView" type="Node2D" unique_id=195743575]
 light_mask = 2
@@ -136,10 +131,3 @@ stretch_margin_right = 2
 stretch_margin_bottom = 2
 texture_under = ExtResource("4_bar")
 texture_progress = ExtResource("6_sp")
-
-[node name="ActiveTurnIndicator" type="Sprite2D" parent="." unique_id=1939004473]
-light_mask = 2
-visibility_layer = 2
-position = Vector2(-39, 1.1368684e-13)
-scale = Vector2(2, 1.457)
-texture = SubResource("AtlasTexture_u8ad6")

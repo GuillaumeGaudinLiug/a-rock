@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bm6esv6ntw4df" path="res://combats/combat_scene.gd" id="1_ys6n8"]
 [ext_resource type="PackedScene" uid="uid://cgakje7jxgkxg" path="res://combats/ActionMenu.tscn" id="2_6wk8l"]
+[ext_resource type="Script" path="res://UI/scripts/pixel_ui_root.gd" id="3_pixelroot"]
+[ext_resource type="Theme" path="res://UI/theme/main_theme.tres" id="4_theme"]
 
 [node name="CombatScene" type="Node2D" unique_id=667740998]
 light_mask = 2
@@ -30,14 +32,30 @@ visibility_layer = 2
 
 [node name="BottomUI" type="CanvasLayer" parent="." unique_id=1169331906]
 
-[node name="EnemyNamesList" type="VBoxContainer" parent="BottomUI" unique_id=97042038]
+[node name="EnemyPanel" type="Control" parent="BottomUI"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = ExtResource("4_theme")
+script = ExtResource("3_pixelroot")
+
+[node name="EnemyWindow" type="PanelContainer" parent="BottomUI/EnemyPanel"]
+layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -75.0
-offset_right = 208.0
+offset_left = 8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = -8.0
 grow_vertical = 0
-metadata/_edit_use_anchors_ = true
+mouse_filter = 2
+
+[node name="EnemyNamesList" type="VBoxContainer" parent="BottomUI/EnemyPanel/EnemyWindow" unique_id=97042038]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
 
 [node name="ActionMenu" parent="BottomUI" unique_id=1309334554 instance=ExtResource("2_6wk8l")]
 

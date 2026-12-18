@@ -213,7 +213,7 @@ func _show_list(empty_text: String) -> void:
 		row.focus_neighbor_right = row.get_path()
 	category_selector.focus_neighbor_top = (_rows[-1] if not _rows.is_empty() else category_selector).get_path()
 	list_window.show()
-	_set_help("Up / Enter: choose" if not _rows.is_empty() else "")
+	_set_help("Up / E: choose" if not _rows.is_empty() else "")
 	_place_list_window.call_deferred()  # après la mise en page de la barre
 
 
@@ -360,7 +360,7 @@ func _select_target(p: CombatParticipant) -> void:
 		combat_scene.view_by_participant[_selected_target].set_target_selected(false)
 	_selected_target = p
 	combat_scene.view_by_participant[p].set_target_selected(true)
-	_set_help("%s      Enter: OK   Esc: back" % p.display_name)
+	_set_help("%s      E: OK   Esc: back" % p.display_name)
 
 
 func _targeting_input(event: InputEvent) -> void:

@@ -20,7 +20,8 @@ var is_processing_popups := false
 @onready var enemy_sprites: Node2D = $EnemySprites
 @onready var player_sprites: Node2D = $PlayerSprites
 @onready var popup_layer: Node2D = $PopupLayer
-@onready var enemy_names_list: VBoxContainer = $BottomUI/EnemyNamesList
+@onready var enemy_window: PanelContainer = $BottomUI/EnemyPanel/EnemyWindow
+@onready var enemy_names_list: VBoxContainer = $BottomUI/EnemyPanel/EnemyWindow/EnemyNamesList
 @onready var action_menu: Control = $BottomUI/ActionMenu
 @onready var action_announce_label: Label = $BottomUI/ActionLabel
 
@@ -68,7 +69,7 @@ func _build_participants() -> void:
 		all_participants.append(p)
 
 	_layout_and_spawn_views()
-	_populate_enemy_names()
+	_refresh_enemy_names()
 
 
 func _layout_and_spawn_views() -> void:
@@ -120,13 +121,24 @@ func _spawn_view(p: CombatParticipant, parent: Node2D) -> void:
 	view_by_participant[p] = view
 
 
-func _populate_enemy_names() -> void:
+# Fenêtre en bas à gauche : les ennemis ENCORE EN VIE, regroupés par nom (« Subway Zombie x4 »).
+# Appelée au début du combat et après chaque KO (_refresh_dead_views).
+func _refresh_enemy_names() -> void:
 	for child in enemy_names_list.get_children():
 		child.free()
+
+	# Un Dictionary garde l'ordre d'insertion : les noms restent dans l'ordre du groupe.
+	var count_by_name: Dictionary = {}
 	for p in enemy_participants:
-		var label := Label.new()
-		label.text = p.display_name
+		if p.is_alive():
+			count_by_name[p.display_name] = count_by_name.get(p.display_name, 0) + 1
+
+	for enemy_name in count_by_name:
+		var label := Label.new()  # hérite du thème de EnemyPanel (police Pixelify)
+		var count: int = count_by_name[enemy_name]
+		label.text = enemy_name if count == 1 else "%s x%d" % [enemy_name, count]
 		enemy_names_list.add_child(label)
+	enemy_window.visible = not count_by_name.is_empty()
 
 # Loop de combat
 func _run_combat_loop() -> void:
@@ -142,15 +154,20 @@ func _run_combat_loop() -> void:
 		if actor == null:
 			await get_tree().process_frame
 			continue
-		# Afficher l'icone du tour actif
+		# Indicateur de tour : le joueur s'avance, l'ennemi clignote (géré par la vue)
 		var view: CombatTargetView = view_by_participant.get(actor)
 		if view != null:
-			view.set_active_turn(true)
+			await view.play_turn_start()
 		actor.trigger_statuses(StatusEffect.TriggerType.ON_TURN_START, { "actor": actor, "target": actor })
 		_refresh_participant_view(actor)
 
 		# VErifier que le participant est alive après les effets de debut de combat
 		if not actor.is_alive():
+			# Fin de tour anticipée : on referme quand même l'indicateur (sinon le joueur
+			# resterait avancé), puis on traite les KO comme en fin de tour normale.
+			if view != null:
+				await view.play_turn_end()
+			_refresh_dead_views()
 			continue
 
 		var action: CombatAction
@@ -188,12 +205,10 @@ func _run_combat_loop() -> void:
 		actor.tick_turn_end()
 		_refresh_participant_view(actor)
 
-		# Retour à l'animation idle
-		_reset_to_idle(actor)
-
-		# Refermez l'icone du tour actif
+		# Le joueur recule à sa place, puis reprend son animation idle
 		if view != null:
-			view.set_active_turn(false)
+			await view.play_turn_end()
+		_reset_to_idle(actor)
 		_refresh_dead_views()
 
 		await get_tree().process_frame
@@ -268,6 +283,7 @@ func _refresh_participant_view(p: CombatParticipant) -> void:
 
 # Affichage du cas particuliers de la mort
 func _refresh_dead_views() -> void:
+	_refresh_enemy_names()
 	for p in all_participants:
 		if not p.is_alive():
 			var view: CombatTargetView = view_by_participant.get(p)

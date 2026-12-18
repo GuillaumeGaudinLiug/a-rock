@@ -115,7 +115,7 @@ func _update_row(weapon: Weapon) -> void:
 func _on_row_focused(weapon: Weapon) -> void:
 	_focused_weapon = weapon
 	_update_preview()
-	hint_label.text = "Enter: equip or improve %s" % weapon.weapon_name
+	hint_label.text = "E: equip or improve %s" % weapon.weapon_name
 
 
 # --- Aperçu du prochain niveau (colonne de droite) ----------------------------------

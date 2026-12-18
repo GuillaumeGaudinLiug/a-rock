@@ -151,7 +151,7 @@ func _show_row_hint() -> void:
 	elif GameData.xp_global < cost:
 		hint_label.text = "Not enough XP (%d needed)." % cost
 	else:
-		hint_label.text = "Enter: raise %s for %d XP" % [what, cost]
+		hint_label.text = "E: raise %s for %d XP" % [what, cost]
 
 
 # --- Achats --------------------------------------------------------------------------

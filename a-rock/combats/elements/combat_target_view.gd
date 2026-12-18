@@ -4,6 +4,11 @@ extends Node2D
 const TARGET_PADDING := 2.0                                # marge du cadre autour du sprite (pixels du monde)
 const TARGETABLE_COLOR := Color(1, 1, 1, 0.3)             # cible possible : cadre pâle
 const SELECTED_COLOR := Color(1.0, 0.9, 0.2, 1.0)         # cible choisie : cadre jaune + main
+const TURN_STEP_DISTANCE := 16.0                          # pas en avant du joueur dont c'est le tour (pixels du monde)
+const TURN_STEP_DURATION := 0.15
+const BLINK_COLOR := Color(2.5, 2.5, 2.5)                 # modulate > 1 : éclaircit le sprite
+const BLINK_DURATION := 0.06                              # durée d'un aller (clair) ou d'un retour (normal)
+const BLINK_COUNT := 2
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var target_frame: NinePatchRect = $TargetFrame
@@ -17,15 +22,16 @@ const SELECTED_COLOR := Color(1.0, 0.9, 0.2, 1.0)         # cible choisie : cadr
 @onready var enemy_stat_bars: VBoxContainer = $EnemyStatsBar
 @onready var enemy_ep_bar: TextureProgressBar = $EnemyStatsBar/EnemyEpBar
 @onready var enemy_sp_bar: TextureProgressBar = $EnemyStatsBar/EnemySpBar
-@onready var active_turn_indicator: Sprite2D = $ActiveTurnIndicator
 
 var participant: CombatParticipant
+var _sprite_home_x := 0.0   # position du sprite au repos (le pas en avant part de là)
+var _turn_tween: Tween
 
 
 func _ready() -> void:
+	_sprite_home_x = sprite.position.x
 	set_process(false)  # _process ne sert qu'à animer la main
 	set_targetable(false)
-	set_active_turn(false)
 
 
 func setup(p: CombatParticipant) -> void:
@@ -134,12 +140,53 @@ func refresh_status_icons() -> void:
 		status_icons.add_child(icon_rect)
 
 
-func set_active_turn(is_active: bool) -> void:
-	active_turn_indicator.visible = is_active
+# --- Indicateur de tour ------------------------------------------------------------------
+# combat_scene appelle seulement play_turn_start() / play_turn_end() : c'est la vue qui
+# décide comment montrer le tour (joueur : pas en avant ; ennemi : clignotement, comme FF).
+
+func play_turn_start() -> void:
+	if participant.is_player:
+		await _move_sprite_to(_sprite_home_x - TURN_STEP_DISTANCE)  # vers les ennemis, à gauche
+	else:
+		await _blink()
+
+
+func play_turn_end() -> void:
+	if participant.is_player:
+		await _move_sprite_to(_sprite_home_x)
+
+
+# On anime le SPRITE, pas la vue : _reposition_participant (changement de rang) anime
+# déjà view.position ; deux tweens sur la même propriété se battraient.
+func _move_sprite_to(x: float) -> void:
+	_kill_turn_tween()
+	# create_tween() depuis ce nœud : le tween suit son process_mode (ALWAYS en combat),
+	# donc il tourne malgré la pause de l'arbre. get_tree().create_tween() serait gelé.
+	_turn_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_turn_tween.tween_property(sprite, "position:x", x, TURN_STEP_DURATION)
+	await _turn_tween.finished
+
+
+func _blink() -> void:
+	_kill_turn_tween()
+	_turn_tween = create_tween().set_loops(BLINK_COUNT)  # la séquence ci-dessous, répétée
+	_turn_tween.tween_property(sprite, "modulate", BLINK_COLOR, BLINK_DURATION)
+	_turn_tween.tween_property(sprite, "modulate", Color.WHITE, BLINK_DURATION)
+	await _turn_tween.finished
+
+
+# Un seul tween de tour à la fois : on arrête le précédent avant d'en lancer un autre.
+func _kill_turn_tween() -> void:
+	if _turn_tween != null and _turn_tween.is_valid():
+		_turn_tween.kill()
+
 
 func set_defeated() -> void:
 	set_targetable(false)
-	set_active_turn(false)
+	# Remet le sprite à sa place sans animation (KO pendant son propre tour, par exemple)
+	_kill_turn_tween()
+	sprite.position.x = _sprite_home_x
+	sprite.modulate = Color.WHITE
 
 	for child in status_icons.get_children():
 		child.free()

@@ -10,6 +10,13 @@ func _execute(context: Dictionary, result : EffectResult) -> void:
 	var target = context.get("target")
 	if target == null:
 		return
+	# Un personnage KO (EP ou SP à 0) ne peut pas être soigné.
+	# (CombatParticipant et CharacterInstance ont tous deux is_alive().)
+	if not target.is_alive():
+		result.hit = false
+		result.kind = EffectResult.Kind.INFO
+		result.value_label = "No effect"
+		return
 	
 	var healing_amount :int = amount + target.max_ep * percentage
 	result.value = healing_amount

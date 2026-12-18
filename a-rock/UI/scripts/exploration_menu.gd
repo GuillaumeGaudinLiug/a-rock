@@ -22,7 +22,7 @@ const COMMAND_HELP := {
 	"EndDayButton": "Go back to the prison (costs half your XP).",
 	"QuitButton": "Return to the title screen.",
 }
-const ROW_MODE_HELP := "Enter / Left / Right: change row    Esc: done"
+const ROW_MODE_HELP := "E / Left / Right: change row    Esc: done"
 
 # --- Page principale ---
 @onready var main_page: Control = $MainPage

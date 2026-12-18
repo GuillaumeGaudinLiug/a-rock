@@ -111,7 +111,7 @@ func _is_usable(item: InventoryItem) -> bool:
 
 func _on_item_row_focused(item: InventoryItem) -> void:
 	description_label.text = item.description
-	hint_label.text = "Enter: use %s" % item.item_name if _is_usable(item) else "Can't be used here."
+	hint_label.text = "E: use %s" % item.item_name if _is_usable(item) else "Can't be used here."
 
 
 func _on_item_row_pressed(item: InventoryItem) -> void:
